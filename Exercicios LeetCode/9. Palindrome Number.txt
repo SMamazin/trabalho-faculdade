@@ -1,0 +1,12 @@
+ bool isPalindrome(int x) {
+    double resto, check = 0, original = x;
+
+    while ( x > 0 )
+    {
+        resto = x % 10;
+        check = check * 10 + resto;
+        x = x / 10;
+    }
+
+    return (check == original) ? true : false;
+}

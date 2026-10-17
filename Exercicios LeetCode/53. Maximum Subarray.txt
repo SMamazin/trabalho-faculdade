@@ -1,0 +1,15 @@
+ int maxSubArray( int *nums, int numsSize ) {
+	int soma = nums[0], maiorResposta = nums[0];
+	for ( int i = 1; i < numsSize; i++ )
+	{
+		if ( soma + nums[i] < nums[i] ) {
+			soma = nums[i];
+		} else {
+			soma += nums[i];
+		}
+		if ( soma > maiorResposta ) {
+			maiorResposta = soma;
+		}
+	}
+	return maiorResposta;
+}

@@ -1,0 +1,11 @@
+ int maxArea(int* height, int heightSize) {
+    int esquerda = 0, direita = heightSize-1, best;
+    while ( esquerda < direita )
+    {
+        int minimo = (height[esquerda] < height[direita]) ? height[esquerda] : height[direita];
+        int area = (direita - esquerda) * minimo;
+        if (area > best) best = area;
+        (height[esquerda] < height[direita]) ? esquerda++ : direita--;
+    }
+    return best;
+}

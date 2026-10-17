@@ -1,0 +1,42 @@
+ double findMedianSortedArrays(int* nums1, int nums1Size, int* nums2, int nums2Size) {
+    
+    #define TAM (nums1Size + nums2Size)
+    int i = 0, j = 0;
+
+    int getmin() //void que pede como return um int, serve para buscar o centro dos 2 arrays
+    {
+        if (i < nums1Size && j < nums2Size)
+        {
+            return (nums1[i] < nums2[j]) ? nums1[i++] : nums2[j++];
+        }
+        else if (i < nums1Size)
+        {
+            return nums1[i++];
+        }
+        else
+        {
+            return nums2[j++];
+        }
+        return -1;
+    }
+
+    double answer;
+    if (TAM % 2 == 0)
+    {
+        for (int k = 0; k < (TAM/2)-1; k++)
+        {
+            int temp = getmin();
+        }
+        answer = (getmin() + getmin()) / 2.0;
+    }
+    else
+    {
+        for (int k = 0; k < (TAM/2); k++)
+        {
+            int temp = getmin();
+        }
+        answer = getmin();
+    }
+
+    return answer;
+}

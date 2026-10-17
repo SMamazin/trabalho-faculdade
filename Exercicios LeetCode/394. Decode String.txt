@@ -1,0 +1,37 @@
+ char* decodeString(char* s) {
+    
+    static char fila_letras[10000][10000];
+    int fila_numeros[10000];
+    int topo_letras = -1, topo_numeros = -1;
+    //fila
+
+    int i = 0, calc = 0;
+    topo_letras++; topo_numeros++;
+    fila_letras[0][0] = '\0';
+    while (s[i] != '\0') {
+
+        if ((s[i] - '0') >= 0 && (s[i] - '0') <= 9){
+            calc = (calc * 10) + (s[i] - '0');
+        } else if (s[i] == '['){
+            topo_letras++;
+            fila_letras[topo_letras][0] = '\0';
+            fila_numeros[++topo_numeros] = calc;
+            calc = 0;
+        } else if (s[i] == ']'){
+            int k = fila_numeros[topo_numeros--];
+            for (int j = 0; j < k; j++){
+                strcat(fila_letras[topo_letras-1],fila_letras[topo_letras]);
+            }
+            fila_letras[topo_letras][0] = '\0';
+            topo_letras--;
+        } else {
+            char temp[2];
+            temp[0] = s[i];
+            temp[1] = '\0';
+            strcat(fila_letras[topo_letras], temp);
+        }
+        i++;
+    }
+
+    return fila_letras[0];
+}

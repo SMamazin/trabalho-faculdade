@@ -1,0 +1,45 @@
+ char* predictPartyVictory(char* senate) {
+    int RadiantPoints = 0, DirePoints = 0, k = 0;
+
+    for (int total = 0; total < strlen(senate); total++)
+    {
+        (senate[total] == 'R') ? RadiantPoints++ : DirePoints++;
+    }
+
+    printf("%d vs %d\n", RadiantPoints, DirePoints);
+    printf("%s\n", senate);
+
+    while (RadiantPoints > 0 && DirePoints > 0)
+    {
+        for (int i = 0; i < strlen(senate); i++)
+        {
+            k = i;
+            if (senate[i] == 'X')
+                continue;
+            if (senate[i] == 'R')
+            {
+                while(senate[k] != 'D')
+                {
+                    k = (k + 1) % strlen(senate);
+                    if (DirePoints == 0) { return "Radiant"; }
+                }
+                senate[k] = 'X';
+                DirePoints--;
+            }
+            else if (senate[i] == 'D')
+            {
+                while(senate[k] != 'R')
+                {
+                    k = (k + 1) % strlen(senate);
+                    if (RadiantPoints == 0) { return "Dire"; }
+                }
+                senate[k] = 'X';
+                RadiantPoints--;
+            }
+        }
+        printf("%d vs %d\n", RadiantPoints, DirePoints);
+        printf("%s\n", senate);
+    }
+
+    return (RadiantPoints > DirePoints) ? "Radiant" : "Dire";
+}

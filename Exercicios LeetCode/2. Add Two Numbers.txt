@@ -1,0 +1,38 @@
+ /**
+ * Definition for singly-linked list.
+ * struct ListNode {
+ *     int val;
+ *     struct ListNode *next;
+ * };
+ */
+struct ListNode* addTwoNumbers(struct ListNode* l1, struct ListNode* l2) {
+    
+    struct ListNode* noboneco = malloc (sizeof(struct ListNode));
+    noboneco->val = 0;
+    noboneco->next = NULL;
+    struct ListNode* atual = noboneco;
+
+    int vaium = 0;
+
+    while (l1 != NULL || l2 != NULL || vaium != 0)
+    {
+
+        int p1 = (l1 != NULL) ? l1->val : 0;
+        int p2 = (l2 != NULL) ? l2->val : 0;
+
+        int soma = (p1 + p2) + vaium;
+        vaium = soma / 10;
+
+        atual->next = malloc (sizeof(struct ListNode));
+        atual->next->val = soma % 10;
+        atual->next->next = NULL;
+        atual = atual->next;
+
+        if (l1 != NULL) l1 = l1->next;        
+        if (l2 != NULL) l2 = l2->next;        
+    }
+
+    struct ListNode* resposta = noboneco->next;
+    free(noboneco);
+    return resposta;
+}
