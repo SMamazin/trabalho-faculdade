@@ -1,0 +1,47 @@
+ /**
+ * Definition for a binary tree node.
+ * struct TreeNode {
+ *     int val;
+ *     struct TreeNode *left;
+ *     struct TreeNode *right;
+ * };
+ */
+/**
+ * Note: The returned array must be malloced, assume caller calls free().
+ */
+void DescobrirAltura(struct TreeNode* root, int andar, int *total){
+    if (root == NULL) { return; }
+
+    DescobrirAltura(root->left, andar+1, total);
+    DescobrirAltura(root->right, andar+1, total);
+
+    if (andar > *total){
+        *total = andar;
+    }
+}
+
+void DescobrirValor(struct TreeNode* root, int andar, int *camadas){
+    if (root == NULL) { return; }
+
+    DescobrirValor(root->left, andar+1, camadas);
+    DescobrirValor(root->right, andar+1, camadas);
+
+    if (root->val >= camadas[andar]){
+        camadas[andar] = root->val;
+    }
+}
+
+int* largestValues(struct TreeNode* root, int* returnSize) {
+    if (root == NULL) { *returnSize = 0; return NULL; }
+
+    int andar = 0, total = 0;
+    DescobrirAltura(root, andar, &total);
+    int *camadas = malloc ((total+1) * (sizeof(int)));
+    for (int i = 0; i < total+1; i++){
+        camadas[i] = INT_MIN;
+    }
+    DescobrirValor(root, andar, camadas);
+
+    *returnSize = total+1;
+    return camadas;
+}

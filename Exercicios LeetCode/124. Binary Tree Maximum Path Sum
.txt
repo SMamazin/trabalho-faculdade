@@ -1,0 +1,28 @@
+ /**
+ * Definition for a binary tree node.
+ * struct TreeNode {
+ *     int val;
+ *     struct TreeNode *left;
+ *     struct TreeNode *right;
+ * };
+ */
+int numeroMaximo(struct TreeNode* noAtual, int *max){
+
+    if (noAtual == NULL) { return 0; }
+
+    int left = numeroMaximo(noAtual->left, max);
+    int right = numeroMaximo(noAtual->right, max);
+    
+    left = left > 0 ? left : 0;
+    right = right > 0 ? right : 0;
+
+    *max = *max > (left + right + noAtual->val) ? *max : (left + right + noAtual->val);
+
+    return noAtual->val + (left > right ? left : right);
+}
+
+int maxPathSum(struct TreeNode* root) {
+    int nMax = INT_MIN;
+    numeroMaximo(root, &nMax);
+    return nMax;
+}

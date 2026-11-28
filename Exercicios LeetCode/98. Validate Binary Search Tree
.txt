@@ -1,0 +1,24 @@
+ /**
+ * Definition for a binary tree node.
+ * struct TreeNode {
+ *     int val;
+ *     struct TreeNode *left;
+ *     struct TreeNode *right;
+ * };
+ */
+bool isReallyValid(struct TreeNode* root, int min, int max){
+    if (root == NULL) { return true; }
+   // printf("%d", root->val);
+    if (min != -99 && root->val <= min || max != 99 && root->val >= max){
+        //printf("%d", root->val);
+        return false;
+    }
+    
+    return isReallyValid(root->left, min, root->val) && isReallyValid(root->right, root->val, max);
+}
+
+bool isValidBST(struct TreeNode* root) {
+    if (root == NULL) { return true; }
+    
+    return isReallyValid(root, -99, 99);
+}

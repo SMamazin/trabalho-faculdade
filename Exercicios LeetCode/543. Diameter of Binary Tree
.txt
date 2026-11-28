@@ -1,0 +1,23 @@
+ /**
+ * Definition for a binary tree node.
+ * struct TreeNode {
+ *     int val;
+ *     struct TreeNode *left;
+ *     struct TreeNode *right;
+ * };
+ */
+int calcularAltura(struct TreeNode* root, int *diametro){
+    if (root == NULL) { return 0; }
+
+    int left = calcularAltura(root->left, diametro);
+    int right = calcularAltura(root->right, diametro);
+
+    if (*diametro < (left + right)) { *diametro = left + right; }
+
+    return (left > right ? left+1 : right+1);
+}
+int diameterOfBinaryTree(struct TreeNode* root) {
+    int diametro = 0;
+    calcularAltura(root, &diametro);
+    return diametro;
+}

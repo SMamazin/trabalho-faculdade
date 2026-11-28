@@ -1,0 +1,17 @@
+ int lengthOfLongestSubstring(char* s) {
+    int length = strlen(s), answer = 0;
+    bool asc[128] = {false};
+    int left = 0;
+    
+    for (int right = 0; right < length; right++){
+        while (asc[s[right]]){
+            asc[s[left]] = false;
+            left++;
+        }
+        asc[s[right]] = true;
+        if (answer < (right - left + 1)){
+            answer = right - left + 1;
+        }
+    }
+    return answer;
+}

@@ -1,0 +1,43 @@
+ /**
+ * Definition for a binary tree node.
+ * struct TreeNode {
+ *     int val;
+ *     struct TreeNode *left;
+ *     struct TreeNode *right;
+ * };
+ */
+/**
+ * Return an array of arrays of size *returnSize.
+ * The sizes of the arrays are returned as *returnColumnSizes array.
+ * Note: Both returned array and *columnSizes array must be malloced, assume caller calls free().
+ */
+int** levelOrder(struct TreeNode* root, int* returnSize, int** returnColumnSizes) {
+    //Caso seja NULL;
+    *returnSize = 0;
+    if (root == NULL) { return NULL; }
+    //inicio e alocar espaço para variaveis;
+    *returnColumnSizes = malloc (2000 * sizeof(int*));
+    int **resposta = malloc (2000 * sizeof(int*));
+    struct TreeNode* queue[2000];
+    int inicio = 0, fim = 0;
+    queue[fim++] = root;
+    //percorrer a arvore;
+    while (inicio < fim){
+        int tamanhoNivel = fim - inicio;
+        int *nivelAtual = malloc (tamanhoNivel * sizeof(int));
+        for (int i = 0; i < tamanhoNivel; i++){
+            //percorer cada caminho da árvore;
+            struct TreeNode* noAtual = queue[inicio++];
+            nivelAtual[i] = noAtual->val;
+            if (noAtual->left != NULL){
+                queue[fim++] = noAtual->left;
+            }
+            if (noAtual->right != NULL){
+                queue[fim++] = noAtual->right;
+            }
+        }
+        (*returnColumnSizes)[*returnSize] = tamanhoNivel;
+        resposta[(*returnSize)++] = nivelAtual;
+    }
+    return resposta;
+}
